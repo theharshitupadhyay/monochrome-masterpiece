@@ -1,13 +1,10 @@
 const Hero = () => {
   const tags = ["Brand Identity", "Web Design", "Motion", "Digital Experiences"];
-
-  return (
-    <section id="hero" className="min-h-screen bg-primary text-primary-foreground flex flex-col justify-end pb-16 md:pb-24 pt-32">
+  return <section id="hero" className="min-h-screen bg-primary text-primary-foreground flex flex-col justify-end pb-16 md:pb-24 pt-32">
       <div className="container">
         <div className="mb-8 md:mb-12">
-          <p className="text-sm uppercase tracking-widest text-grey-medium opacity-0 animate-fade-in-up delay-100">
-            Digital Designer
-          </p>
+          <p className="text-sm uppercase tracking-widest text-grey-medium opacity-0 animate-fade-in-up delay-100">​GRAPHIC DESIGNER & VIDEO EDITOR   
+ </p>
         </div>
         
         <h1 className="text-massive font-bold uppercase opacity-0 animate-fade-in-up delay-200">
@@ -24,19 +21,13 @@ const Hero = () => {
         </div>
         
         <div className="mt-8 md:mt-12 flex flex-wrap gap-3 md:gap-4">
-          {tags.map((tag, index) => (
-            <span
-              key={tag}
-              className="text-xs uppercase tracking-widest px-4 py-2 border border-grey-dark text-grey-medium hover:border-grey-light hover:text-grey-light transition-colors duration-300 opacity-0 animate-fade-in-up"
-              style={{ animationDelay: `${0.5 + index * 0.1}s` }}
-            >
+          {tags.map((tag, index) => <span key={tag} className="text-xs uppercase tracking-widest px-4 py-2 border border-grey-dark text-grey-medium hover:border-grey-light hover:text-grey-light transition-colors duration-300 opacity-0 animate-fade-in-up" style={{
+          animationDelay: `${0.5 + index * 0.1}s`
+        }}>
               {tag}
-            </span>
-          ))}
+            </span>)}
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Hero;
