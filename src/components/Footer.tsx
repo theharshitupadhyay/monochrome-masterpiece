@@ -1,15 +1,12 @@
 const socialLinks = [{
   name: "Instagram",
-  url: "#"
+  url: "https://instagram.com/theharshitupadhyay"
 }, {
   name: "Behance",
-  url: "#"
+  url: "https://behance.net/theharshitupadhyay"
 }, {
   name: "LinkedIn",
-  url: "#"
-}, {
-  name: "Dribbble",
-  url: "#"
+  url: "https://linkedin.com/in/theharshitupadhyay"
 }];
 const Footer = () => {
   return <footer id="contact" className="py-16 md:py-24 bg-primary text-primary-foreground">

@@ -1,14 +1,5 @@
 import { useEffect, useRef } from "react";
 
-const clients = [
-  "Google",
-  "Apple",
-  "Meta",
-  "Spotify",
-  "Nike",
-  "Adobe",
-];
-
 const Clients = () => {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -40,17 +31,12 @@ const Clients = () => {
           Working With
         </h2>
         
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 md:gap-12">
-          {clients.map((client, index) => (
-            <div
-              key={client}
-              className={`flex items-center justify-center reveal stagger-${(index % 5) + 1}`}
-            >
-              <span className="text-2xl md:text-3xl font-bold text-grey-medium hover:text-foreground transition-colors duration-300 uppercase tracking-tight">
-                {client}
-              </span>
-            </div>
-          ))}
+        <div className="reveal stagger-1">
+          <img
+            src="https://i.postimg.cc/XqV3sW3F/Artboard-8-3x-20.jpg"
+            alt="Clients and brands I've worked with"
+            className="w-full max-w-4xl mx-auto"
+          />
         </div>
       </div>
     </section>
