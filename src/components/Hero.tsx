@@ -4,13 +4,22 @@ const Hero = () => {
   return (
     <section id="hero" className="min-h-screen bg-primary text-primary-foreground flex flex-col justify-center pt-24 pb-16 md:pb-24">
       <div className="container">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-12 lg:gap-8">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 lg:gap-8">
           {/* Left Content */}
           <div className="flex-1 lg:max-w-[60%]">
             <div className="mb-8 md:mb-12">
               <p className="text-sm uppercase tracking-widest text-grey-medium opacity-0 animate-fade-in-up delay-100">
                 GRAPHIC DESIGNER & VIDEO EDITOR
               </p>
+            </div>
+            
+            {/* Mobile Image - Above Name */}
+            <div className="lg:hidden mb-6 opacity-0 animate-fade-in-up delay-150">
+              <img
+                src="https://i.postimg.cc/fRqDz1sm/Whats-App-Image-2025-12-24-at-1-22-34-AM.jpg"
+                alt="Harshit Upadhyay - Graphic Designer & Video Editor"
+                className="w-32 h-32 rounded-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+              />
             </div>
             
             <h1 className="text-massive font-bold uppercase opacity-0 animate-fade-in-up delay-200">
@@ -39,13 +48,13 @@ const Hero = () => {
             </div>
           </div>
           
-          {/* Right Image */}
-          <div className="flex-shrink-0 lg:w-[35%] opacity-0 animate-fade-in-up delay-500">
-            <div className="relative">
+          {/* Desktop Image - Right Side */}
+          <div className="hidden lg:block flex-shrink-0 lg:w-[35%] opacity-0 animate-fade-in-up delay-500">
+            <div className="relative flex justify-center">
               <img
                 src="https://i.postimg.cc/fRqDz1sm/Whats-App-Image-2025-12-24-at-1-22-34-AM.jpg"
                 alt="Harshit Upadhyay - Graphic Designer & Video Editor"
-                className="w-full max-w-md mx-auto lg:max-w-none grayscale hover:grayscale-0 transition-all duration-500 object-cover"
+                className="w-72 h-72 xl:w-80 xl:h-80 rounded-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
               />
             </div>
           </div>
