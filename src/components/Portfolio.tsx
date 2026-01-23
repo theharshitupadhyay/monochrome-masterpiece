@@ -1,49 +1,100 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ExternalLink, Play } from "lucide-react";
 
-const projects = [
+type ProjectType = "shorts" | "longform" | "thumbnail";
+
+interface Project {
+  id: number;
+  title: string;
+  type: ProjectType;
+  thumbnail: string;
+  youtubeUrl?: string;
+  behanceUrl?: string;
+}
+
+const projects: Project[] = [
   {
-    title: "Noir Studios",
-    category: "Brand Identity",
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&h=600&fit=crop",
+    id: 1,
+    title: "Tech Review Short",
+    type: "shorts",
+    thumbnail: "/placeholder.svg",
+    youtubeUrl: "#",
   },
   {
-    title: "Minimalist Co.",
-    category: "Web Design",
-    image: "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=800&h=600&fit=crop",
+    id: 2,
+    title: "Gaming Highlights",
+    type: "shorts",
+    thumbnail: "/placeholder.svg",
+    youtubeUrl: "#",
   },
   {
-    title: "Abstract Gallery",
-    category: "Visual Identity",
-    image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=800&h=600&fit=crop",
+    id: 3,
+    title: "Documentary Edit",
+    type: "longform",
+    thumbnail: "/placeholder.svg",
+    youtubeUrl: "#",
   },
   {
-    title: "Tech Forward",
-    category: "UI/UX Design",
-    image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&h=600&fit=crop",
+    id: 4,
+    title: "Product Launch Video",
+    type: "longform",
+    thumbnail: "/placeholder.svg",
+    youtubeUrl: "#",
   },
   {
-    title: "Monochrome",
-    category: "Motion Design",
-    image: "https://images.unsplash.com/photo-1557683316-973673baf926?w=800&h=600&fit=crop",
+    id: 5,
+    title: "Podcast Thumbnail",
+    type: "thumbnail",
+    thumbnail: "/placeholder.svg",
+    behanceUrl: "#",
   },
   {
-    title: "Editorial Plus",
-    category: "Print Design",
-    image: "https://images.unsplash.com/photo-1544077960-604201fe74bc?w=800&h=600&fit=crop",
+    id: 6,
+    title: "YouTube Thumbnail Series",
+    type: "thumbnail",
+    thumbnail: "/placeholder.svg",
+    behanceUrl: "#",
   },
+  {
+    id: 7,
+    title: "Motivation Short",
+    type: "shorts",
+    thumbnail: "/placeholder.svg",
+    youtubeUrl: "#",
+  },
+  {
+    id: 8,
+    title: "Brand Story Video",
+    type: "longform",
+    thumbnail: "/placeholder.svg",
+    youtubeUrl: "#",
+  },
+];
+
+const typeLabels: Record<ProjectType, { label: string; color: string }> = {
+  shorts: { label: "Shorts", color: "bg-red-500/20 text-red-400 border-red-500/30" },
+  longform: { label: "Long-form", color: "bg-blue-500/20 text-blue-400 border-blue-500/30" },
+  thumbnail: { label: "Thumbnail", color: "bg-neon/20 text-neon border-neon/30" },
+};
+
+const filters: { value: ProjectType | "all"; label: string }[] = [
+  { value: "all", label: "All Work" },
+  { value: "shorts", label: "Shorts" },
+  { value: "longform", label: "Long-form" },
+  { value: "thumbnail", label: "Thumbnails" },
 ];
 
 const Portfolio = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const [activeFilter, setActiveFilter] = useState<ProjectType | "all">("all");
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.querySelectorAll(".reveal").forEach((el) => {
-              el.classList.add("visible");
-            });
+            setIsVisible(true);
           }
         });
       },
@@ -57,39 +108,124 @@ const Portfolio = () => {
     return () => observer.disconnect();
   }, []);
 
+  const filteredProjects = activeFilter === "all" 
+    ? projects 
+    : projects.filter(p => p.type === activeFilter);
+
   return (
-    <section id="work" ref={sectionRef} className="py-24 md:py-32 bg-secondary">
+    <section id="work" ref={sectionRef} className="py-24 md:py-32 bg-secondary/20">
       <div className="container">
-        <h2 className="text-display font-bold uppercase text-foreground mb-12 md:mb-16 reveal">
-          Portfolio
-        </h2>
-        
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {projects.map((project, index) => (
-            <a
-              key={project.title}
-              href="#"
-              className={`group block reveal stagger-${(index % 5) + 1}`}
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
+          <div>
+            <p 
+              className={`text-sm uppercase tracking-[0.2em] text-neon mb-4 transition-all duration-700 ${
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+              }`}
             >
-              <div className="relative overflow-hidden bg-muted aspect-[4/3]">
+              Portfolio
+            </p>
+            <h2 
+              className={`text-display font-bold transition-all duration-700 delay-100 ${
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+              }`}
+            >
+              Selected <span className="text-neon">Work</span>
+            </h2>
+          </div>
+          
+          {/* Filters */}
+          <div 
+            className={`flex flex-wrap gap-2 transition-all duration-700 delay-200 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            }`}
+          >
+            {filters.map((filter) => (
+              <button
+                key={filter.value}
+                onClick={() => setActiveFilter(filter.value)}
+                className={`px-4 py-2 text-sm font-medium rounded-lg border transition-all duration-300 ${
+                  activeFilter === filter.value
+                    ? "bg-neon text-background border-neon"
+                    : "bg-transparent text-muted-foreground border-border hover:border-neon hover:text-neon"
+                }`}
+              >
+                {filter.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        
+        {/* Projects Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {filteredProjects.map((project, index) => (
+            <div
+              key={project.id}
+              className={`group relative rounded-xl overflow-hidden bg-card border border-border card-glow transition-all duration-700 ${
+                isVisible 
+                  ? "opacity-100 translate-y-0" 
+                  : "opacity-0 translate-y-8"
+              }`}
+              style={{ transitionDelay: `${(index + 3) * 50}ms` }}
+            >
+              {/* Thumbnail */}
+              <div className="aspect-video relative overflow-hidden bg-secondary">
                 <img
-                  src={project.image}
+                  src={project.thumbnail}
                   alt={project.title}
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors duration-500" />
+                
+                {/* Overlay */}
+                <div className="absolute inset-0 bg-background/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
+                  {project.youtubeUrl && (
+                    <a
+                      href={project.youtubeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-3 rounded-full bg-red-600 text-white hover:bg-red-500 transition-colors"
+                    >
+                      <Play className="w-5 h-5" />
+                    </a>
+                  )}
+                  {project.behanceUrl && (
+                    <a
+                      href={project.behanceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-3 rounded-full bg-blue-500 text-white hover:bg-blue-400 transition-colors"
+                    >
+                      <ExternalLink className="w-5 h-5" />
+                    </a>
+                  )}
+                </div>
+                
+                {/* Type Badge */}
+                <div className="absolute top-3 left-3">
+                  <span className={`px-3 py-1 text-xs font-medium rounded-full border ${typeLabels[project.type].color}`}>
+                    {typeLabels[project.type].label}
+                  </span>
+                </div>
               </div>
-              <div className="mt-4">
-                <h3 className="text-lg font-semibold text-foreground group-hover:text-muted-foreground transition-colors duration-300">
+              
+              {/* Info */}
+              <div className="p-4">
+                <h3 className="font-medium text-foreground group-hover:text-neon transition-colors">
                   {project.title}
                 </h3>
-                <p className="text-sm text-muted-foreground uppercase tracking-wider mt-1">
-                  {project.category}
-                </p>
               </div>
-            </a>
+            </div>
           ))}
         </div>
+        
+        {/* Note */}
+        <p 
+          className={`text-center text-muted-foreground mt-12 transition-all duration-700 delay-500 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          }`}
+        >
+          More projects available upon request. Thumbnails and links can be replaced later.
+        </p>
       </div>
     </section>
   );

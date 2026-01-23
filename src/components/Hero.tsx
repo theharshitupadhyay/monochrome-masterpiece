@@ -1,64 +1,85 @@
+import { useEffect, useState } from "react";
+
 const Hero = () => {
-  const tags = ["Brand Identity", "Web Design", "Motion", "Digital Experiences"];
-  
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <section id="hero" className="min-h-screen bg-primary text-primary-foreground flex flex-col justify-center pt-24 pb-16 md:pb-24">
-      <div className="container">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 lg:gap-8">
-          {/* Left Content */}
-          <div className="flex-1 lg:max-w-[60%]">
-            <div className="mb-8 md:mb-12">
-              <p className="text-sm uppercase tracking-widest text-grey-medium opacity-0 animate-fade-in-up delay-100">
-                GRAPHIC DESIGNER & VIDEO EDITOR
-              </p>
-            </div>
-            
-            {/* Mobile Image - Above Name */}
-            <div className="lg:hidden mb-6 opacity-0 animate-fade-in-up delay-150">
-              <img
-                src="https://i.postimg.cc/fRqDz1sm/Whats-App-Image-2025-12-24-at-1-22-34-AM.jpg"
-                alt="Harshit Upadhyay - Graphic Designer & Video Editor"
-                className="w-32 h-32 rounded-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
-              />
-            </div>
-            
-            <h1 className="text-massive font-bold uppercase opacity-0 animate-fade-in-up delay-200">
-              Harshit
-            </h1>
-            <h1 className="text-massive font-bold uppercase opacity-0 animate-fade-in-up delay-300">
-              Upadhyay
-            </h1>
-            
-            <div className="mt-8 md:mt-16 max-w-xl">
-              <p className="text-lg md:text-xl font-light leading-relaxed text-grey-light opacity-0 animate-fade-in-up delay-400">
-                Designing brands and digital experiences that leave lasting impressions.
-              </p>
-            </div>
-            
-            <div className="mt-8 md:mt-12 flex flex-wrap gap-3 md:gap-4">
-              {tags.map((tag, index) => (
-                <span
-                  key={tag}
-                  className="text-xs uppercase tracking-widest px-4 py-2 border border-grey-dark text-grey-medium hover:border-grey-light hover:text-grey-light transition-colors duration-300 opacity-0 animate-fade-in-up"
-                  style={{ animationDelay: `${0.5 + index * 0.1}s` }}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
+    <section id="hero" className="min-h-screen bg-background text-foreground flex flex-col justify-center relative overflow-hidden">
+      {/* Background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-secondary/20" />
+      
+      {/* Neon glow orb */}
+      <div className="absolute top-1/4 -right-1/4 w-[600px] h-[600px] bg-neon/5 rounded-full blur-[120px] animate-pulse-glow" />
+      <div className="absolute bottom-1/4 -left-1/4 w-[400px] h-[400px] bg-neon/3 rounded-full blur-[100px]" />
+      
+      <div className="container relative z-10 pt-32 pb-20 md:pb-32">
+        <div className="max-w-5xl">
+          {/* Subtitle */}
+          <p 
+            className={`text-sm md:text-base uppercase tracking-[0.2em] text-neon mb-6 transition-all duration-700 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            }`}
+          >
+            Video Editor • Graphic Designer • Content Strategist
+          </p>
           
-          {/* Desktop Image - Right Side */}
-          <div className="hidden lg:block flex-shrink-0 lg:w-[35%] opacity-0 animate-fade-in-up delay-500">
-            <div className="relative flex justify-center">
-              <img
-                src="https://i.postimg.cc/fRqDz1sm/Whats-App-Image-2025-12-24-at-1-22-34-AM.jpg"
-                alt="Harshit Upadhyay - Graphic Designer & Video Editor"
-                className="w-72 h-72 xl:w-80 xl:h-80 rounded-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
-              />
-            </div>
+          {/* Main Headline */}
+          <h1 
+            className={`text-massive font-bold leading-tight mb-8 transition-all duration-700 delay-100 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            }`}
+          >
+            I turn <span className="text-neon neon-text-glow">raw footage</span> into{" "}
+            <span className="gradient-text">high-retention</span> content.
+          </h1>
+          
+          {/* Description */}
+          <p 
+            className={`text-lg md:text-xl text-muted-foreground max-w-2xl mb-10 leading-relaxed transition-all duration-700 delay-200 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            }`}
+          >
+            From one-off edits to complete content systems — I help creators 
+            and brands cut through the noise with data-driven, retention-focused video.
+          </p>
+          
+          {/* CTA Buttons */}
+          <div 
+            className={`flex flex-wrap gap-4 transition-all duration-700 delay-300 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            }`}
+          >
+            <button
+              onClick={() => scrollToSection("work")}
+              className="group px-8 py-4 bg-neon text-background font-semibold rounded-lg neon-glow-sm hover:neon-glow transition-all duration-300"
+            >
+              View My Work
+            </button>
+            <button
+              onClick={() => scrollToSection("contact")}
+              className="px-8 py-4 border border-border text-foreground font-semibold rounded-lg hover:border-neon hover:text-neon transition-all duration-300"
+            >
+              Hire Me
+            </button>
           </div>
         </div>
+      </div>
+      
+      {/* Scroll indicator */}
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-float">
+        <span className="text-xs uppercase tracking-widest text-muted-foreground">Scroll</span>
+        <div className="w-px h-12 bg-gradient-to-b from-neon to-transparent" />
       </div>
     </section>
   );
