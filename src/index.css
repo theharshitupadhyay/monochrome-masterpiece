@@ -4,72 +4,44 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 0%;
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 0%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 0%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 0 0% 0%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 4%;
 
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 0%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 0 0% 90%;
-    --muted-foreground: 0 0% 40%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 55%;
 
-    --accent: 0 0% 15%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 0 0% 12%;
+    --accent-foreground: 0 0% 98%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 0 0% 0%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 75 80% 50%;
 
-    --radius: 0rem;
+    --radius: 0.5rem;
 
-    /* Custom colors for portfolio */
-    --hero-bg: 0 0% 5%;
-    --hero-text: 0 0% 100%;
-    --grey-dark: 0 0% 20%;
-    --grey-medium: 0 0% 50%;
-    --grey-light: 0 0% 85%;
-  }
-
-  .dark {
-    --background: 0 0% 5%;
-    --foreground: 0 0% 100%;
-
-    --card: 0 0% 8%;
-    --card-foreground: 0 0% 100%;
-
-    --popover: 0 0% 8%;
-    --popover-foreground: 0 0% 100%;
-
-    --primary: 0 0% 100%;
-    --primary-foreground: 0 0% 0%;
-
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 60%;
-
-    --accent: 0 0% 20%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 0 0% 100%;
+    /* Neon accent - Lime Green */
+    --neon: 75 80% 50%;
+    --neon-glow: 75 80% 50%;
+    
+    /* Grey scale */
+    --grey-dark: 0 0% 15%;
+    --grey-medium: 0 0% 45%;
+    --grey-light: 0 0% 75%;
   }
 }
 
@@ -87,23 +59,60 @@
   }
 
   ::selection {
-    @apply bg-primary text-primary-foreground;
+    @apply bg-neon text-background;
   }
 }
 
 @layer utilities {
   .text-massive {
-    font-size: clamp(3rem, 12vw, 12rem);
-    line-height: 0.9;
-    letter-spacing: -0.04em;
-  }
-
-  .text-display {
-    font-size: clamp(2rem, 6vw, 5rem);
-    line-height: 1;
+    font-size: clamp(2.5rem, 10vw, 7rem);
+    line-height: 1.1;
     letter-spacing: -0.03em;
   }
 
+  .text-display {
+    font-size: clamp(1.75rem, 5vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .text-heading {
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  /* Neon glow effects */
+  .neon-glow {
+    box-shadow: 0 0 20px hsl(var(--neon) / 0.4),
+                0 0 40px hsl(var(--neon) / 0.2),
+                0 0 60px hsl(var(--neon) / 0.1);
+  }
+
+  .neon-glow-sm {
+    box-shadow: 0 0 10px hsl(var(--neon) / 0.3),
+                0 0 20px hsl(var(--neon) / 0.15);
+  }
+
+  .neon-text-glow {
+    text-shadow: 0 0 20px hsl(var(--neon) / 0.5),
+                 0 0 40px hsl(var(--neon) / 0.3);
+  }
+
+  .card-glow {
+    box-shadow: 0 0 0 1px hsl(var(--border)),
+                0 4px 20px hsl(0 0% 0% / 0.3);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .card-glow:hover {
+    box-shadow: 0 0 0 1px hsl(var(--neon) / 0.5),
+                0 0 30px hsl(var(--neon) / 0.15),
+                0 8px 30px hsl(0 0% 0% / 0.4);
+    transform: translateY(-4px);
+  }
+
+  /* Scroll reveal */
   .reveal {
     opacity: 0;
     transform: translateY(40px);
@@ -121,6 +130,7 @@
   .stagger-3 { transition-delay: 0.3s; }
   .stagger-4 { transition-delay: 0.4s; }
   .stagger-5 { transition-delay: 0.5s; }
+  .stagger-6 { transition-delay: 0.6s; }
 }
 
 /* Animations */
@@ -151,6 +161,33 @@
   }
 }
 
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
 .animate-fade-in-up {
   animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -163,6 +200,25 @@
   animation: slide-in-left 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--neon) / 0) 0%,
+    hsl(var(--neon) / 0.3) 50%,
+    hsl(var(--neon) / 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
 .delay-100 { animation-delay: 0.1s; }
 .delay-200 { animation-delay: 0.2s; }
 .delay-300 { animation-delay: 0.3s; }
@@ -170,3 +226,37 @@
 .delay-500 { animation-delay: 0.5s; }
 .delay-600 { animation-delay: 0.6s; }
 .delay-700 { animation-delay: 0.7s; }
+.delay-800 { animation-delay: 0.8s; }
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, hsl(var(--foreground)) 0%, hsl(var(--neon)) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button hover effects */
+.btn-neon {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-neon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, hsl(var(--neon)) 0%, hsl(75 80% 40%) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-neon:hover::before {
+  opacity: 1;
+}
+
+.btn-neon span {
+  position: relative;
+  z-index: 1;
+}
