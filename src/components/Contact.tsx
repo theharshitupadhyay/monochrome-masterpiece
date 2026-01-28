@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Instagram, Linkedin, Mail, Send, ExternalLink } from "lucide-react";
+import { Instagram, Linkedin, Mail, Send, ExternalLink, Loader2 } from "lucide-react";
+import emailjs from "@emailjs/browser";
+import { useToast } from "@/hooks/use-toast";
+
+// EmailJS Configuration
+const EMAILJS_SERVICE_ID = "service_5q3p18f";
+const EMAILJS_TEMPLATE_ID = "template_7orwpbh";
+const EMAILJS_PUBLIC_KEY = "GqzJGKOhDNE9Ocz6d";
 
 const socialLinks = [
   {
@@ -21,12 +28,15 @@ const socialLinks = [
 
 const Contact = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
   });
+  const { toast } = useToast();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -47,12 +57,60 @@ const Contact = () => {
     return () => observer.disconnect();
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission - can be connected to a backend later
-    console.log("Form submitted:", formData);
-    alert("Thanks for reaching out! I'll get back to you soon.");
-    setFormData({ name: "", email: "", message: "" });
+    
+    // Basic validation
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      toast({
+        title: "Missing fields",
+        description: "Please fill in all fields.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      toast({
+        title: "Invalid email",
+        description: "Please enter a valid email address.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: formData.name.trim(),
+          from_email: formData.email.trim(),
+          message: formData.message.trim(),
+          to_name: "Harshit",
+        },
+        EMAILJS_PUBLIC_KEY
+      );
+
+      toast({
+        title: "Message sent! ✨",
+        description: "Thanks for reaching out! I'll get back to you soon.",
+      });
+      setFormData({ name: "", email: "", message: "" });
+    } catch (error) {
+      console.error("EmailJS error:", error);
+      toast({
+        title: "Failed to send",
+        description: "Something went wrong. Please try again or email me directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -134,7 +192,7 @@ const Contact = () => {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
                   Name
@@ -142,11 +200,14 @@ const Contact = () => {
                 <input
                   type="text"
                   id="name"
+                  name="from_name"
                   required
+                  maxLength={100}
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="w-full px-4 py-3 rounded-lg bg-card border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-neon transition-colors"
                   placeholder="Your name"
+                  disabled={isSubmitting}
                 />
               </div>
               
@@ -157,11 +218,14 @@ const Contact = () => {
                 <input
                   type="email"
                   id="email"
+                  name="from_email"
                   required
+                  maxLength={255}
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   className="w-full px-4 py-3 rounded-lg bg-card border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-neon transition-colors"
                   placeholder="your@email.com"
+                  disabled={isSubmitting}
                 />
               </div>
               
@@ -171,21 +235,34 @@ const Contact = () => {
                 </label>
                 <textarea
                   id="message"
+                  name="message"
                   required
                   rows={5}
+                  maxLength={1000}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className="w-full px-4 py-3 rounded-lg bg-card border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-neon transition-colors resize-none"
                   placeholder="Tell me about your project..."
+                  disabled={isSubmitting}
                 />
               </div>
               
               <button
                 type="submit"
-                className="w-full py-4 px-8 rounded-lg bg-neon text-background font-semibold flex items-center justify-center gap-2 neon-glow-sm hover:neon-glow transition-all duration-300"
+                disabled={isSubmitting}
+                className="w-full py-4 px-8 rounded-lg bg-neon text-background font-semibold flex items-center justify-center gap-2 neon-glow-sm hover:neon-glow transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <Send className="w-5 h-5" />
-                Send Message
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-5 h-5" />
+                    Send Message
+                  </>
+                )}
               </button>
             </form>
           </div>
