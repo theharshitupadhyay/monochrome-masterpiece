@@ -45,7 +45,7 @@ const About = () => {
           >
             <div className="relative rounded-2xl overflow-hidden border border-border">
               <img
-                src="https://i.postimg.cc/fRqDz1sm/Whats-App-Image-2025-12-24-at-1-22-34-AM.jpg"
+                src="https://i.ibb.co/k2mQGZG9/IMG-20260305-025710-115.webp"
                 alt="Harshit Upadhyay"
                 className="w-full aspect-[4/5] object-cover grayscale hover:grayscale-0 transition-all duration-500"
               />
