@@ -108,19 +108,22 @@ const Hero = () => {
             }`}
           >
             <div className="relative group">
-              {/* Glow ring */}
-              <div className="absolute -inset-2 rounded-full bg-gradient-to-br from-neon/40 via-neon/10 to-transparent blur-md group-hover:blur-lg group-hover:from-neon/60 transition-all duration-500 animate-pulse-glow" />
-              
-              <div className="relative w-32 h-32 md:w-48 md:h-48 lg:w-64 lg:h-64 rounded-full overflow-hidden border-2 border-neon/30 group-hover:border-neon/60 transition-all duration-500">
+              {/* Big green glow halo (behind image) */}
+              <div className="absolute -inset-12 md:-inset-16 rounded-full bg-glow-green/40 blur-[80px] md:blur-[110px] animate-pulse-glow" />
+              <div className="absolute -inset-6 rounded-full bg-glow-green/30 blur-3xl" />
+              {/* Inner glow ring */}
+              <div className="absolute -inset-2 rounded-full bg-gradient-to-br from-glow-green/60 via-neon/20 to-transparent blur-md group-hover:blur-lg transition-all duration-500" />
+
+              <div className="relative w-40 h-40 md:w-56 md:h-56 lg:w-72 lg:h-72 rounded-full overflow-hidden border-2 border-glow-green/50 group-hover:border-glow-green transition-all duration-500 shadow-[0_0_60px_hsl(var(--glow-green)/0.45)]">
                 <img
                   src="https://i.ibb.co/k2mQGZG9/IMG-20260305-025710-115.webp"
                   alt="Harshit Upadhyay"
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-110"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
               </div>
 
               {/* Orbiting dot */}
-              <div className="absolute top-0 left-1/2 w-2 h-2 rounded-full bg-neon neon-glow-sm" style={{
+              <div className="absolute top-0 left-1/2 w-2 h-2 rounded-full bg-glow-green shadow-[0_0_12px_hsl(var(--glow-green))]" style={{
                 animation: 'orbit 4s linear infinite',
               }} />
             </div>
