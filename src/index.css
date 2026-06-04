@@ -4,32 +4,32 @@
 
 @layer base {
   :root {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 98%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 8%;
 
-    --card: 0 0% 7%;
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 8%;
 
-    --popover: 0 0% 7%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
 
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 4%;
+    --primary: 0 0% 8%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 8%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 55%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 40%;
 
-    --accent: 0 0% 12%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 8%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
     --ring: 0 84% 55%;
 
     --radius: 0.5rem;
@@ -39,15 +39,15 @@
     --neon-glow: 0 84% 55%;
 
     /* Secondary accent - Blue */
-    --accent-blue: 215 90% 58%;
+    --accent-blue: 215 90% 55%;
 
-    /* Glow color - Green (image backdrop) */
-    --glow-green: 130 75% 45%;
+    /* Glow color (kept token name) - now Blue */
+    --glow-green: 215 90% 55%;
 
     /* Grey scale */
-    --grey-dark: 0 0% 15%;
-    --grey-medium: 0 0% 45%;
-    --grey-light: 0 0% 75%;
+    --grey-dark: 0 0% 20%;
+    --grey-medium: 0 0% 50%;
+    --grey-light: 0 0% 80%;
   }
 }
 
@@ -275,4 +275,53 @@
 .btn-neon span {
   position: relative;
   z-index: 1;
+}
+
+/* Animated stripes */
+@keyframes stripe-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes stripe-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.stripe-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.stripe-track > span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 2rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.stripe-track > span::after {
+  content: "★";
+  margin-left: 2rem;
+  opacity: 0.6;
+}
+
+.stripe-red {
+  background: hsl(var(--neon));
+  color: #fff;
+}
+.stripe-blue {
+  background: hsl(var(--accent-blue));
+  color: #fff;
+}
+
+.stripe-anim-left .stripe-track {
+  animation: stripe-left 25s linear infinite;
+}
+.stripe-anim-right .stripe-track {
+  animation: stripe-right 25s linear infinite;
 }
