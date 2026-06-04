@@ -46,7 +46,7 @@ const Hero = () => {
         backgroundSize: '60px 60px',
       }} />
       
-      <div className="container relative z-10 pt-24 pb-16 md:pt-32 md:pb-32">
+      <div className="container relative z-10 pt-32 pb-16 md:pt-40 md:pb-32">
         <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
           {/* Text content */}
           <div className="flex-1 text-center lg:text-left order-2 lg:order-1">
