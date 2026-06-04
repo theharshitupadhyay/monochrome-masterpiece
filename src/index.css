@@ -30,14 +30,20 @@
 
     --border: 0 0% 18%;
     --input: 0 0% 18%;
-    --ring: 75 80% 50%;
+    --ring: 0 84% 55%;
 
     --radius: 0.5rem;
 
-    /* Neon accent - Lime Green */
-    --neon: 75 80% 50%;
-    --neon-glow: 75 80% 50%;
-    
+    /* Brand accent - Red */
+    --neon: 0 84% 55%;
+    --neon-glow: 0 84% 55%;
+
+    /* Secondary accent - Blue */
+    --accent-blue: 215 90% 58%;
+
+    /* Glow color - Green (image backdrop) */
+    --glow-green: 130 75% 45%;
+
     /* Grey scale */
     --grey-dark: 0 0% 15%;
     --grey-medium: 0 0% 45%;

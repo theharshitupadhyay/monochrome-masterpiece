@@ -54,6 +54,8 @@ export default {
           DEFAULT: "hsl(var(--neon))",
           glow: "hsl(var(--neon-glow))",
         },
+        "accent-blue": "hsl(var(--accent-blue))",
+        "glow-green": "hsl(var(--glow-green))",
         grey: {
           dark: "hsl(var(--grey-dark))",
           medium: "hsl(var(--grey-medium))",
