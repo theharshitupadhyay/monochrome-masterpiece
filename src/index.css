@@ -276,3 +276,52 @@
   position: relative;
   z-index: 1;
 }
+
+/* Animated stripes */
+@keyframes stripe-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes stripe-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.stripe-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.stripe-track > span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 2rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.stripe-track > span::after {
+  content: "★";
+  margin-left: 2rem;
+  opacity: 0.6;
+}
+
+.stripe-red {
+  background: hsl(var(--neon));
+  color: #fff;
+}
+.stripe-blue {
+  background: hsl(var(--accent-blue));
+  color: #fff;
+}
+
+.stripe-anim-left .stripe-track {
+  animation: stripe-left 25s linear infinite;
+}
+.stripe-anim-right .stripe-track {
+  animation: stripe-right 25s linear infinite;
+}
