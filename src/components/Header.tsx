@@ -87,7 +87,7 @@ const Header = () => {
           href="#contact"
           className="hidden md:inline-flex px-5 py-2.5 text-sm font-semibold rounded-lg bg-neon text-background hover:neon-glow hover:scale-105 transition-all duration-300"
         >
-          Hire Me
+          Learn with me
         </a>
 
         <button
@@ -119,7 +119,7 @@ const Header = () => {
                 className="block w-full text-center px-5 py-3 text-sm font-semibold rounded-lg bg-neon text-background"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                Hire Me
+                Learn with me
               </a>
             </li>
           </ul>
