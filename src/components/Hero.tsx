@@ -113,7 +113,7 @@ const Hero = () => {
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] h-[90%] bg-neon/30 blur-[60px] md:blur-[90px] animate-pulse-glow rounded-full" />
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] bg-neon/20 blur-[40px] rounded-full" />
 
-              <div className="relative w-72 md:w-96 lg:w-[28rem] xl:w-[32rem]">
+              <div className="relative w-52 md:w-64 lg:w-80">
                 <img
                   src={heroPortrait.url}
                   alt="Harshit Upadhyay"
