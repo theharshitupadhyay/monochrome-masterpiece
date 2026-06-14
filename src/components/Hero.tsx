@@ -109,24 +109,17 @@ const Hero = () => {
             }`}
           >
             <div className="relative group">
-              {/* Big red glow halo (behind image) */}
-              <div className="absolute -inset-10 md:-inset-14 rounded-full bg-neon/35 blur-[70px] md:blur-[100px] animate-pulse-glow" />
-              <div className="absolute -inset-4 rounded-full bg-neon/25 blur-3xl" />
-              {/* Inner red glow ring */}
-              <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-neon/50 via-neon/20 to-transparent blur-md group-hover:blur-lg transition-all duration-500" />
+              {/* Red glow halo behind image */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] h-[90%] bg-neon/30 blur-[60px] md:blur-[90px] animate-pulse-glow rounded-full" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] bg-neon/20 blur-[40px] rounded-full" />
 
-              <div className="relative w-44 h-auto md:w-60 lg:w-80 rounded-2xl overflow-hidden border-2 border-neon/40 group-hover:border-neon/70 transition-all duration-500 shadow-[0_0_50px_hsl(var(--neon)/0.35)]">
+              <div className="relative w-52 md:w-64 lg:w-80">
                 <img
                   src={heroPortrait.url}
                   alt="Harshit Upadhyay"
-                  className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               </div>
-
-              {/* Orbiting dot */}
-              <div className="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-neon shadow-[0_0_15px_hsl(var(--neon))]" style={{
-                animation: 'orbit 4s linear infinite',
-              }} />
             </div>
           </div>
         </div>
