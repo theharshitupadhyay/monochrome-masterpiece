@@ -58,10 +58,16 @@
 
   html {
     scroll-behavior: smooth;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M5.5 3.5L10.5 19.5L14.5 13.5L20.5 12.5L5.5 3.5Z' fill='%23dc2626' stroke='white' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, auto;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M5.5 3.5L10.5 19.5L14.5 13.5L20.5 12.5L5.5 3.5Z' fill='%23dc2626' stroke='white' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, auto;
+  }
+
+  a, button, [role='button'], input, textarea, select, label {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M5.5 3.5L10.5 19.5L14.5 13.5L20.5 12.5L5.5 3.5Z' fill='%23dc2626' stroke='white' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, pointer;
   }
 
   ::selection {
