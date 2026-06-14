@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import heroPortrait from "@/assets/hero-portrait.png.asset.json";
 
 const Hero = () => {
   const [isVisible, setIsVisible] = useState(false);
