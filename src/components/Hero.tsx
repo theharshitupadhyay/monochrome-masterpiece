@@ -109,6 +109,9 @@ const Hero = () => {
             }`}
           >
             <div className="relative group">
+              {/* Soft white backdrop glow to make dark figure visible on black bg */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[45%] w-[90%] h-[95%] rounded-[30%] bg-[radial-gradient(ellipse_at_center,hsl(0_0%_100%/0.18)_0%,hsl(0_0%_100%/0.05)_50%,transparent_80%)] blur-2xl pointer-events-none" />
+              
               {/* Orange torus-like glow elements behind image */}
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] rounded-full bg-[radial-gradient(circle,hsl(var(--neon)/0.55)_0%,hsl(var(--neon)/0.15)_45%,transparent_70%)] blur-2xl animate-pulse-glow" />
               <div className="absolute top-[30%] left-[55%] -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] rounded-full border-[40px] border-[hsl(var(--neon)/0.45)] blur-2xl" />
