@@ -8,12 +8,14 @@ import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import StripeMarquee from "@/components/StripeMarquee";
+import SectionDivider from "@/components/SectionDivider";
 
 const Index = () => {
   return (
     <main className="overflow-x-hidden bg-background">
       <Header />
       <Hero />
+      <SectionDivider />
       <StripeMarquee />
       <Stats />
       <Services />
