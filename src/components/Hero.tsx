@@ -88,14 +88,14 @@ const Hero = () => {
             >
               <button
                 onClick={() => scrollToSection("work")}
-                className="group w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-white via-white to-neutral-100 text-foreground font-semibold rounded-lg shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 relative overflow-hidden border border-neutral-200"
+                className="group w-full sm:w-auto px-8 py-4 bg-neon text-background font-semibold rounded-lg shadow-[0_0_30px_hsl(var(--neon)/0.4)] hover:shadow-[0_0_50px_hsl(var(--neon)/0.7)] hover:scale-105 active:scale-95 transition-all duration-300 relative overflow-hidden"
               >
                 <span className="relative z-10">View My Work</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
               </button>
               <button
                 onClick={() => scrollToSection("contact")}
-                className="w-full sm:w-auto px-8 py-4 border border-border text-foreground font-semibold rounded-lg hover:border-neon hover:text-neon hover:scale-105 active:scale-95 transition-all duration-300 bg-gradient-to-r from-white to-neutral-50"
+                className="w-full sm:w-auto px-8 py-4 border border-border text-foreground font-semibold rounded-lg hover:border-neon hover:text-neon hover:scale-105 active:scale-95 transition-all duration-300 bg-secondary/40 backdrop-blur"
               >
                 Learn with me
               </button>
@@ -109,15 +109,17 @@ const Hero = () => {
             }`}
           >
             <div className="relative group">
-              {/* Red glow halo behind image */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-neon/25 blur-[80px] md:blur-[110px] animate-pulse-glow rounded-full" />
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-neon/15 blur-[50px] rounded-full" />
+              {/* Orange torus-like glow elements behind image */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] rounded-full bg-[radial-gradient(circle,hsl(var(--neon)/0.55)_0%,hsl(var(--neon)/0.15)_45%,transparent_70%)] blur-2xl animate-pulse-glow" />
+              <div className="absolute top-[30%] left-[55%] -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] rounded-full border-[40px] border-[hsl(var(--neon)/0.45)] blur-2xl" />
+              <div className="absolute top-[55%] left-[40%] -translate-x-1/2 -translate-y-1/2 w-[55%] h-[55%] rounded-full border-[30px] border-[hsl(var(--neon)/0.35)] blur-xl" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] rounded-full bg-[hsl(var(--neon)/0.25)] blur-[60px]" />
 
-              <div className="relative w-72 md:w-96 lg:w-[28rem]">
+              <div className="relative w-80 md:w-[28rem] lg:w-[36rem] xl:w-[40rem]">
                 <img
                   src={heroPortrait.url}
                   alt="Harshit Upadhyay"
-                  className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                  className="relative w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02] drop-shadow-[0_20px_40px_hsl(var(--neon)/0.3)]"
                 />
               </div>
             </div>
