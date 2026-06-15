@@ -334,3 +334,15 @@
 .stripe-anim-right .stripe-track {
   animation: stripe-right 25s linear infinite;
 }
+
+/* Section divider animated lines */
+@keyframes divider-left {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+@keyframes divider-right {
+  0% { transform: translateX(400%); }
+  100% { transform: translateX(-100%); }
+}
+.animate-divider-left { animation: divider-left 6s linear infinite; }
+.animate-divider-right { animation: divider-right 6s linear infinite; }
