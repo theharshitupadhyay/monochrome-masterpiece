@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink, Play } from "lucide-react";
+import { ExternalLink, Play, ArrowRight } from "lucide-react";
+import lectureThumb from "@/assets/lecture-series-thumbnail.jpg.asset.json";
 
 type ProjectType = "shorts" | "longform" | "thumbnail";
 
