@@ -222,13 +222,25 @@ const Portfolio = () => {
           ))}
         </div>
         
-        {/* Note */}
-        <p 
-          className={`text-center text-muted-foreground mt-12 transition-all duration-700 delay-500 ${
+        {/* View More CTA */}
+        <div
+          className={`flex justify-center mt-14 transition-all duration-700 delay-500 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          More projects available upon request. Thumbnails and links can be replaced later.
+          <a
+            href="https://www.behance.net/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-running-outline group"
+          >
+            <span>View More Work</span>
+            <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+          </a>
+        </div>
+
+        <p className="text-center text-muted-foreground mt-8 text-sm">
+          More projects available upon request.
         </p>
       </div>
     </section>
