@@ -44,9 +44,9 @@ const projects: Project[] = [
   },
   {
     id: 5,
-    title: "Podcast Thumbnail",
+    title: "Lecture Series Thumbnail",
     type: "thumbnail",
-    thumbnail: "/placeholder.svg",
+    thumbnail: lectureThumb.url,
     behanceUrl: "#",
   },
   {
