@@ -171,9 +171,12 @@ const Portfolio = () => {
             >
               {/* Thumbnail */}
               <div className="aspect-video relative overflow-hidden bg-secondary">
+                {/* Loading scan: blue + orange bars before preview reveals */}
+                <div className="thumb-loader" />
                 <img
                   src={project.thumbnail}
                   alt={project.title}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 
