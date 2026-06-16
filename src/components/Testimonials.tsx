@@ -4,13 +4,13 @@ import { Star } from "lucide-react";
 const testimonials = [
   {
     flag: "🇨🇦",
-    name: "VIEWMOUNT Estate",
+    name: "Meg B.",
     location: "Coldstream, British Columbia, Canada",
     quote: "Fast, great design, overall great experience.",
   },
   {
     flag: "🇹🇩",
-    name: "Azami Construction",
+    name: "Fatima H.",
     location: "N'Djamena, Chad",
     quote:
       "Excellent designer that pays attention to details. Highly recommend his services.",

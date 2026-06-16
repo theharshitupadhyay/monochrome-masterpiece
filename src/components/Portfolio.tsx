@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink, Play } from "lucide-react";
+import { ExternalLink, Play, ArrowRight } from "lucide-react";
+import lectureThumb from "@/assets/lecture-series-thumbnail.jpg.asset.json";
 
 type ProjectType = "shorts" | "longform" | "thumbnail";
 
@@ -43,9 +44,9 @@ const projects: Project[] = [
   },
   {
     id: 5,
-    title: "Podcast Thumbnail",
+    title: "Lecture Series Thumbnail",
     type: "thumbnail",
-    thumbnail: "/placeholder.svg",
+    thumbnail: lectureThumb.url,
     behanceUrl: "#",
   },
   {
@@ -170,9 +171,12 @@ const Portfolio = () => {
             >
               {/* Thumbnail */}
               <div className="aspect-video relative overflow-hidden bg-secondary">
+                {/* Loading scan: blue + orange bars before preview reveals */}
+                <div className="thumb-loader" />
                 <img
                   src={project.thumbnail}
                   alt={project.title}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 
@@ -218,13 +222,25 @@ const Portfolio = () => {
           ))}
         </div>
         
-        {/* Note */}
-        <p 
-          className={`text-center text-muted-foreground mt-12 transition-all duration-700 delay-500 ${
+        {/* View More CTA */}
+        <div
+          className={`flex justify-center mt-14 transition-all duration-700 delay-500 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          More projects available upon request. Thumbnails and links can be replaced later.
+          <a
+            href="https://www.behance.net/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-running-outline group"
+          >
+            <span>View More Work</span>
+            <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+          </a>
+        </div>
+
+        <p className="text-center text-muted-foreground mt-8 text-sm">
+          More projects available upon request.
         </p>
       </div>
     </section>
