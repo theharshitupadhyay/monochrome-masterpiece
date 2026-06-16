@@ -119,12 +119,14 @@ const Hero = () => {
               <div className="absolute top-[55%] left-[40%] -translate-x-1/2 -translate-y-1/2 w-[55%] h-[55%] rounded-full border-[30px] border-[hsl(var(--neon)/0.35)] blur-xl" />
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] rounded-full bg-[hsl(var(--neon)/0.25)] blur-[60px]" />
 
-              <div className="relative w-80 md:w-[28rem] lg:w-[36rem] xl:w-[40rem]">
+              <div className="relative w-80 md:w-[28rem] lg:w-[36rem] xl:w-[40rem] overflow-hidden">
                 <img
                   src={HERO_PORTRAIT_URL}
                   alt="Harshit Upadhyay"
                   className="relative w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02] drop-shadow-[0_20px_40px_hsl(var(--neon)/0.3)]"
                 />
+                {/* Running lines overlay hides the lower portion (pants/button) */}
+                <div className="hero-bottom-lines" />
               </div>
             </div>
           </div>
