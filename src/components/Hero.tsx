@@ -121,7 +121,7 @@ const Hero = () => {
 
               <div className="relative w-80 md:w-[28rem] lg:w-[36rem] xl:w-[40rem]">
                 <img
-                  src={heroPortrait.url}
+                  src={HERO_PORTRAIT_URL}
                   alt="Harshit Upadhyay"
                   className="relative w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02] drop-shadow-[0_20px_40px_hsl(var(--neon)/0.3)]"
                 />
