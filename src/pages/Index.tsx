@@ -4,11 +4,13 @@ import Stats from "@/components/Stats";
 import Services from "@/components/Services";
 import Portfolio from "@/components/Portfolio";
 import Clients from "@/components/Clients";
+import Testimonials from "@/components/Testimonials";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import StripeMarquee from "@/components/StripeMarquee";
 import SectionDivider from "@/components/SectionDivider";
+import SeoBio from "@/components/SeoBio";
 
 const Index = () => {
   return (
@@ -21,9 +23,11 @@ const Index = () => {
       <Services />
       <Portfolio />
       <Clients />
+      <Testimonials />
       <About />
       <Contact />
       <Footer />
+      <SeoBio />
     </main>
   );
 };
