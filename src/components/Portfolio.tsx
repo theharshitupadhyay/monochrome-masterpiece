@@ -118,22 +118,13 @@ const Portfolio = () => {
       <div className="container">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
-          <div>
-            <p 
-              className={`text-sm uppercase tracking-[0.2em] text-neon mb-4 transition-all duration-700 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-              }`}
-            >
-              Portfolio
-            </p>
-            <h2 
-              className={`text-display font-bold transition-all duration-700 delay-100 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-              }`}
-            >
-              Selected <span className="text-neon">Work</span>
-            </h2>
-          </div>
+          <h2 
+            className={`text-display font-bold transition-all duration-700 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            }`}
+          >
+            Selected <span className="text-neon">Work</span>
+          </h2>
           
           {/* Filters */}
           <div 
@@ -238,10 +229,6 @@ const Portfolio = () => {
             <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
           </a>
         </div>
-
-        <p className="text-center text-muted-foreground mt-8 text-sm">
-          More projects available upon request.
-        </p>
       </div>
     </section>
   );
