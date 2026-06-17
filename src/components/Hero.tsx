@@ -125,8 +125,6 @@ const Hero = () => {
                   alt="Harshit Upadhyay"
                   className="relative w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02] drop-shadow-[0_20px_40px_hsl(var(--neon)/0.3)]"
                 />
-                {/* Running lines overlay hides the lower portion (pants/button) */}
-                <div className="hero-bottom-lines" />
               </div>
             </div>
           </div>
