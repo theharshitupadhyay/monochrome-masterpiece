@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const HERO_PORTRAIT_URL = "https://i.postimg.cc/9FbFBtPR/New-Project-25.png";
+const HERO_PORTRAIT_URL = "https://i.postimg.cc/nLpwp3p3/Harshit-Upadhyay.png";
 
 const Hero = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -125,8 +125,6 @@ const Hero = () => {
                   alt="Harshit Upadhyay"
                   className="relative w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02] drop-shadow-[0_20px_40px_hsl(var(--neon)/0.3)]"
                 />
-                {/* Running lines overlay hides the lower portion (pants/button) */}
-                <div className="hero-bottom-lines" />
               </div>
             </div>
           </div>
