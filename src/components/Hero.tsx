@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const HERO_PORTRAIT_URL = "https://i.postimg.cc/9FbFBtPR/New-Project-25.png";
+const HERO_PORTRAIT_URL = "https://i.postimg.cc/nLpwp3p3/Harshit-Upadhyay.png";
 
 const Hero = () => {
   const [isVisible, setIsVisible] = useState(false);
