@@ -30,22 +30,22 @@
 
     --border: 0 0% 16%;
     --input: 0 0% 16%;
-    --ring: 22 95% 55%;
+    --ring: 0 85% 50%;
 
     --radius: 0.5rem;
 
-    /* Brand accent - Orange (per user request) */
-    --neon: 22 95% 55%;
-    --neon-glow: 22 100% 60%;
+    /* Brand accent - Red */
+    --neon: 0 85% 50%;
+    --neon-glow: 0 100% 60%;
 
-    /* Secondary accent - Blue */
-    --accent-blue: 215 90% 55%;
+    /* Secondary accent - White (was blue) */
+    --accent-blue: 0 0% 100%;
 
     /* Tertiary accent - Red */
-    --accent-red: 0 84% 55%;
+    --accent-red: 0 85% 50%;
 
-    /* Glow color (kept token name) - Orange */
-    --glow-green: 22 95% 55%;
+    /* Glow color - Red */
+    --glow-green: 0 85% 50%;
 
     /* Grey scale */
     --grey-dark: 0 0% 20%;
