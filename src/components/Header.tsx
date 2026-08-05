@@ -48,10 +48,11 @@ const Header = () => {
       <nav className="container flex items-center justify-between py-4 md:py-6">
         <a
           href="#hero"
-          className="text-lg font-bold text-foreground hover:text-neon transition-colors"
+          className="font-sans text-sm md:text-base font-bold uppercase tracking-[0.2em] text-foreground hover:text-neon transition-colors"
         >
-          HARSHIT<span className="text-neon">.</span>
+          Harshit Upadhyay<span className="text-neon">.</span>
         </a>
+
 
         {/* Desktop Pill Nav */}
         <ul
