@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import lectureThumb from "@/assets/lecture-series-thumbnail.jpg.asset.json";
 
 type Category = "Instagram Carousel" | "Brand Campaign" | "Social Campaign" | "Video Edit";
