@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import lectureThumb from "@/assets/lecture-series-thumbnail.jpg.asset.json";
 
 type Category = "Instagram Carousel" | "Brand Campaign" | "Social Campaign" | "Video Edit";
@@ -10,12 +10,8 @@ interface Project {
   category: Category;
   description: string;
   thumbnail: string;
-  /** YouTube id — enables hover/tap video preview */
-  videoId?: string;
   href?: string;
 }
-
-const yt = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 
 const projects: Project[] = [
   {
@@ -30,8 +26,7 @@ const projects: Project[] = [
     title: "Retention-First Showreel",
     category: "Video Edit",
     description: "Hook-driven pacing built to hold viewers past the 60-second mark.",
-    thumbnail: yt("9RZlHa7LHWg"),
-    videoId: "9RZlHa7LHWg",
+    thumbnail: lectureThumb.url,
   },
   {
     id: 3,
@@ -45,16 +40,14 @@ const projects: Project[] = [
     title: "Creator Growth Sprint",
     category: "Social Campaign",
     description: "A month of shorts, covers and captions planned around one funnel.",
-    thumbnail: yt("9RZlHa7LHWg"),
-    videoId: "9RZlHa7LHWg",
+    thumbnail: lectureThumb.url,
   },
   {
     id: 5,
     title: "Course Launch Promo",
     category: "Brand Campaign",
     description: "Teaser film plus matching ad creatives for a paid cohort launch.",
-    thumbnail: yt("9RZlHa7LHWg"),
-    videoId: "9RZlHa7LHWg",
+    thumbnail: lectureThumb.url,
   },
   {
     id: 6,
@@ -74,15 +67,10 @@ const filters: (Category | "All Work")[] = [
 ];
 
 const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
-  const [playing, setPlaying] = useState(false);
-
   return (
     <article
       className="project-card group relative rounded-2xl overflow-hidden bg-card border border-border"
       style={{ animationDelay: `${index * 60}ms` }}
-      onMouseEnter={() => project.videoId && setPlaying(true)}
-      onMouseLeave={() => setPlaying(false)}
-      onClick={() => project.videoId && setPlaying((p) => !p)}
     >
       <div className="aspect-video relative overflow-hidden bg-secondary">
         <div className="thumb-loader" />
@@ -91,28 +79,10 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
           alt={`${project.title} — ${project.category}`}
           loading="lazy"
           decoding="async"
-          className={`w-full h-full object-cover transition-all duration-700 ${
-            playing ? "opacity-0 scale-105" : "opacity-100 group-hover:scale-[1.04]"
-          }`}
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
         />
 
-        {project.videoId && playing && (
-          <iframe
-            className="absolute inset-0 w-full h-full animate-fade-in"
-            src={`https://www.youtube.com/embed/${project.videoId}?autoplay=1&mute=1&loop=1&controls=0&playsinline=1&modestbranding=1&rel=0&playlist=${project.videoId}`}
-            title={project.title}
-            allow="autoplay; encrypted-media"
-            frameBorder={0}
-          />
-        )}
 
-        {project.videoId && !playing && (
-          <span className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <span className="p-3.5 rounded-full bg-background/70 backdrop-blur border border-white/20 text-foreground md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
-              <Play className="w-5 h-5" />
-            </span>
-          </span>
-        )}
 
         <span className="absolute top-3 left-3 px-3 py-1 text-[11px] font-medium tracking-wide rounded-full border border-neon/30 bg-neon/15 text-neon backdrop-blur">
           {project.category}
