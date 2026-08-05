@@ -11,8 +11,11 @@ import Footer from "@/components/Footer";
 import StripeMarquee from "@/components/StripeMarquee";
 import SectionDivider from "@/components/SectionDivider";
 import SeoBio from "@/components/SeoBio";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const Index = () => {
+  useScrollReveal();
+
   return (
     <main className="overflow-x-hidden bg-background">
       <Header />
