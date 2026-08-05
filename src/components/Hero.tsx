@@ -86,7 +86,7 @@ const Hero = () => {
 
           {/* CTA Buttons */}
           <div
-            className="hero-word flex flex-wrap items-center justify-center gap-4"
+            className="hero-fade flex flex-wrap items-center justify-center gap-4"
             style={{ animationDelay: "0.95s" }}
           >
             <button
@@ -107,7 +107,7 @@ const Hero = () => {
 
           {/* Stats row */}
           <div
-            className="hero-word grid grid-cols-3 gap-4 md:gap-8 mt-2"
+            className="hero-fade grid grid-cols-3 gap-4 md:gap-8 mt-2"
             style={{ animationDelay: "1.1s" }}
           >
             {floatingStats.map((stat) => (

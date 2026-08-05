@@ -522,3 +522,12 @@
     transition: none;
   }
 }
+
+/* Block-level variant of the hero reveal (keeps flex/grid layout) */
+.hero-fade {
+  opacity: 0;
+  animation: word-reveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade { animation: none; opacity: 1; }
+}
