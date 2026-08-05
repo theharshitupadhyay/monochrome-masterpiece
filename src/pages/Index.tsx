@@ -18,10 +18,10 @@ const Index = () => {
       <Header />
       <Hero />
       <SectionDivider />
+      <Portfolio />
       <StripeMarquee />
       <Stats />
       <Services />
-      <Portfolio />
       <Clients />
       <Testimonials />
       <About />

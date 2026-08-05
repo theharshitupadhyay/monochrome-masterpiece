@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { ArrowRight, Play } from "lucide-react";
 
 // YouTube video ID for background (from https://youtu.be/9RZlHa7LHWg)
@@ -10,23 +9,34 @@ const floatingStats = [
   { value: "15+", label: "Creators" },
 ];
 
+const line1 = ["Turning", "raw", "footage"];
+const line2 = ["into", "gold."];
+const accents = new Set(["raw", "gold."]);
+
 const Hero = () => {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 100);
-    return () => clearTimeout(timer);
-  }, []);
-
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) element.scrollIntoView({ behavior: "smooth" });
   };
 
+  let wordIndex = 0;
+  const nextDelay = () => `${0.12 + wordIndex++ * 0.09}s`;
+
+  const renderWord = (word: string) => (
+    <span
+      key={`${word}-${wordIndex}`}
+      className={`hero-word ${accents.has(word) ? "text-neon neon-text-glow" : ""}`}
+      style={{ animationDelay: nextDelay() }}
+    >
+      {word}
+      {"\u00A0"}
+    </span>
+  );
+
   return (
     <section
       id="hero"
-      className="min-h-screen bg-background text-foreground flex flex-col justify-center relative overflow-hidden"
+      className="min-h-[88vh] bg-background text-foreground flex flex-col justify-center relative overflow-hidden"
       style={{ fontFamily: "'Playfair Display', serif" }}
     >
       {/* ===== YouTube video background ===== */}
@@ -36,11 +46,10 @@ const Hero = () => {
                      w-[177.77vh] h-[56.25vw] min-w-full min-h-full
                      grayscale-[35%] contrast-125 opacity-60"
           src={`https://www.youtube.com/embed/${YT_VIDEO_ID}?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&playlist=${YT_VIDEO_ID}`}
-          title="Background video"
+          title="Background showreel"
           allow="autoplay; encrypted-media"
           frameBorder={0}
         />
-        {/* Dark tint + red vignette overlays */}
         <div className="absolute inset-0 bg-background/70" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,hsl(var(--background))_85%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,hsl(var(--neon)/0.25)_0%,transparent_60%)]" />
@@ -55,49 +64,42 @@ const Hero = () => {
         }}
       />
 
-      <div className="container relative z-10 pt-28 pb-16 md:pt-32 md:pb-24">
-        <div className="flex flex-col items-center text-center gap-10 min-h-[80vh] justify-center">
+      <div className="container relative z-10 pt-28 pb-14 md:pt-32 md:pb-16">
+        <div className="flex flex-col items-center text-center gap-8 md:gap-10">
           {/* Top label */}
           <p
-            className={`text-[10px] md:text-xs uppercase tracking-[0.35em] text-foreground/70 transition-all duration-700 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-            style={{ fontFamily: "'Oswald', sans-serif", fontStyle: "italic" }}
+            className="hero-word text-[10px] md:text-xs uppercase tracking-[0.35em] text-foreground/70"
+            style={{
+              fontFamily: "'Oswald', sans-serif",
+              fontStyle: "italic",
+              animationDelay: "0s",
+            }}
           >
             Video Editor · Graphic Designer · Content Strategist
           </p>
 
           {/* Massive italic headline */}
-          <h1
-            className={`transition-all duration-700 delay-100 max-w-6xl ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-            }`}
-            style={{ fontFamily: "'Playfair Display', serif" }}
-          >
+          <h1 className="max-w-6xl" style={{ fontFamily: "'Playfair Display', serif" }}>
             <span className="block italic font-black leading-[0.95] tracking-tight text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[11rem]">
-              Turning{" "}
-              <span className="text-neon neon-text-glow">raw</span> footage
+              {line1.map(renderWord)}
             </span>
             <span className="block italic font-black leading-[0.95] tracking-tight text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[11rem]">
-              into <span className="text-neon neon-text-glow">gold</span>.
+              {line2.map(renderWord)}
             </span>
           </h1>
 
           {/* Tagline */}
           <p
-            className={`text-base md:text-lg lg:text-xl text-foreground/75 max-w-2xl leading-relaxed italic transition-all duration-700 delay-200 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-            }`}
-            style={{ fontFamily: "'Playfair Display', serif" }}
+            className="hero-word text-base md:text-lg lg:text-xl text-foreground/75 max-w-2xl leading-relaxed italic"
+            style={{ fontFamily: "'Playfair Display', serif", animationDelay: "0.75s" }}
           >
             Data-driven edits for EdTech creators who want retention, not just views.
           </p>
 
           {/* CTA Buttons */}
           <div
-            className={`flex flex-wrap items-center justify-center gap-4 transition-all duration-700 delay-300 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-            }`}
+            className="hero-word flex flex-wrap items-center justify-center gap-4"
+            style={{ animationDelay: "0.9s" }}
           >
             <button
               onClick={() => scrollToSection("work")}
@@ -119,9 +121,8 @@ const Hero = () => {
 
           {/* Floating stats row */}
           <div
-            className={`grid grid-cols-3 gap-4 md:gap-8 mt-6 transition-all duration-1000 delay-500 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-            }`}
+            className="hero-word grid grid-cols-3 gap-4 md:gap-8 mt-2"
+            style={{ animationDelay: "1.05s" }}
           >
             {floatingStats.map((stat) => (
               <div
@@ -144,21 +145,6 @@ const Hero = () => {
             ))}
           </div>
         </div>
-      </div>
-
-      {/* Bottom scroll indicator */}
-      <div
-        className={`absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-float transition-all duration-700 delay-700 ${
-          isVisible ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        <span
-          className="text-[10px] uppercase tracking-[0.3em] text-white/60 italic"
-          style={{ fontFamily: "'Oswald', sans-serif" }}
-        >
-          Scroll
-        </span>
-        <div className="w-px h-8 bg-gradient-to-b from-neon to-transparent" />
       </div>
     </section>
   );
