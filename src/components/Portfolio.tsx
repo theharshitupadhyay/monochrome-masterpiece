@@ -10,12 +10,8 @@ interface Project {
   category: Category;
   description: string;
   thumbnail: string;
-  /** YouTube id — enables hover/tap video preview */
-  videoId?: string;
   href?: string;
 }
-
-const yt = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 
 const projects: Project[] = [
   {
@@ -30,8 +26,7 @@ const projects: Project[] = [
     title: "Retention-First Showreel",
     category: "Video Edit",
     description: "Hook-driven pacing built to hold viewers past the 60-second mark.",
-    thumbnail: yt("9RZlHa7LHWg"),
-    videoId: "9RZlHa7LHWg",
+    thumbnail: lectureThumb.url,
   },
   {
     id: 3,
@@ -45,16 +40,14 @@ const projects: Project[] = [
     title: "Creator Growth Sprint",
     category: "Social Campaign",
     description: "A month of shorts, covers and captions planned around one funnel.",
-    thumbnail: yt("9RZlHa7LHWg"),
-    videoId: "9RZlHa7LHWg",
+    thumbnail: lectureThumb.url,
   },
   {
     id: 5,
     title: "Course Launch Promo",
     category: "Brand Campaign",
     description: "Teaser film plus matching ad creatives for a paid cohort launch.",
-    thumbnail: yt("9RZlHa7LHWg"),
-    videoId: "9RZlHa7LHWg",
+    thumbnail: lectureThumb.url,
   },
   {
     id: 6,
